@@ -1,0 +1,27 @@
+
+1. 2 Coat v-SNARE Model:
+
+To get graphs for the 2 Coat model , change no_of_coats = 3 to no_of_coats = 2 in the main pipeline of 1_Generating_Graph_Universe.ipynb
+
+
+2. v-SNARE Inhibitor Model:
+
+
+To get graphs for the v-SNARE Inhibitor Model, in the function vat_solutions in 1_Generating_Graph_Universe.ipynb:
+
+  Change -
+
+  v_snare = list_of_vesicle_compositions[z]
+  v_snare_act = list_of_vesicle_compositions[z]   
+  t_snare_comp = list_of_compartment_compositions[j]
+
+
+  To-
+
+  v_snare = list_of_vesicle_compositions[z]
+  v_snare_inhib = [1 - x for x in list_of_vesicle_compositions[z] ]
+  t_snare_comp = list_of_compartment_compositions[j]
+
+
+Change accordingly in functions like check_vat_solutions, etc
+
